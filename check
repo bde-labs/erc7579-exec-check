@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+set -eu
+cd "$(dirname "$0")"
+export PYTHONDONTWRITEBYTECODE=1
+check_cache() {
+  if find . \( -type d -name __pycache__ -o -type f -name '*.pyc' \) -print | grep -q .; then
+    echo 'Bytecode cache found' >&2
+    exit 1
+  fi
+}
+check_cache
+python3 -B -m unittest discover -s tests -p 'test_*.py' -v
+python3 -B - <<'PY'
+from pathlib import Path
+import subprocess
+import sys
+for name, code in [('clean', 0), ('batch_drift', 1), ('mode_and_packed_errors', 1), ('hygiene_errors', 1)]:
+    result = subprocess.run([sys.executable, '-B', '-m', 'erc7579_exec_check', f'samples/{name}.jsonl'], capture_output=True)
+    if result.returncode != code or result.stderr or result.stdout != Path(f'samples/{name}.expected').read_bytes():
+        raise SystemExit(f'sample failed: {name}')
+PY
+check_cache

@@ -1,0 +1,5 @@
+line-1: invalid-json: line 1: expected JSON object
+bad_hex_row: invalid-mode-length: line 2: mode has length 1 (expected 32 bytes)
+bad_hex_row: invalid-hex: line 2: field 'executionCalldata' must be 0x followed by even ASCII hex digits
+missing_cd: missing-field: line 3: missing required field 'executionCalldata'
+recovered_after_errors: decoded: callType=single (0x00) execType=default (0x00) modeSelector=0x00000000 modePayload=0x00000000000000000000000000000000000000000000 target=0x4444444444444444444444444444444444444444 value=0 calldata_bytes=0

@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "erc7579-exec-check"
+version = "0.1.0"
+description = "Offline ERC-7579 execution mode and packed/batch calldata decoder and bounds checker."
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+keywords = ["ethereum", "erc7579", "account-abstraction", "calldata", "evm", "cli", "offline"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = []
+
+[project.scripts]
+erc7579-exec-check = "erc7579_exec_check:main"
+
+[project.urls]
+Homepage = "https://github.com/bde-labs/erc7579-exec-check"
+Repository = "https://github.com/bde-labs/erc7579-exec-check"
+Issues = "https://github.com/bde-labs/erc7579-exec-check/issues"
+
+[tool.setuptools.packages.find]
+include = ["erc7579_exec_check*"]
