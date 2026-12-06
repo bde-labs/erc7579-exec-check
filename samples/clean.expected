@@ -1,0 +1,9 @@
+single_default: decoded: callType=single (0x00) execType=default (0x00) modeSelector=0x00000000 modePayload=0x00000000000000000000000000000000000000000000 target=0x1111111111111111111111111111111111111111 value=0 calldata_bytes=4
+delegate_exact: decoded: callType=delegatecall (0xff) execType=default (0x00) modeSelector=0x00000000 modePayload=0x00000000000000000000000000000000000000000000 target=0x2222222222222222222222222222222222222222 calldata_bytes=0
+batch_try_canon: v5.7.0-array-checks: accept
+batch_try_canon: decoded: callType=batch (0x01) execType=try (0x01) modeSelector=0x00000000 modePayload=0x00000000000000000000000000000000000000000000 items=1
+batch_empty: v5.7.0-array-checks: accept
+batch_empty: decoded: callType=batch (0x01) execType=default (0x00) modeSelector=0x00000000 modePayload=0x00000000000000000000000000000000000000000000 items=0
+reserved_warn: reserved-bytes-set: reserved bytes 2..5 are 0x00000001; expected 0x00000000
+reserved_warn: decoded: callType=single (0x00) execType=default (0x00) modeSelector=0x00000000 modePayload=0x00000000000000000000000000000000000000000000 target=0x3333333333333333333333333333333333333333 value=0 calldata_bytes=0
+static_info: static-encoding-unspecified: ERC-7579 defines no calldata encoding for staticcall (0xfe); calldata not decoded

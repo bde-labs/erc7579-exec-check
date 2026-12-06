@@ -1,0 +1,4 @@
+bad_calltype: unknown-calltype: unknown callType 0x02
+bad_exectype: unknown-exectype: unknown execType 0x02
+short_single: short-single: single calldata has length 51 (need at least 52 bytes)
+short_delegate: short-delegate: delegatecall calldata has length 19 (need at least 20 bytes)
